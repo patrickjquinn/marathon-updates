@@ -6,7 +6,7 @@
   "packages": [
     {
       "name": "calculator",
-      "version": "1.0.0.2611221122",
+      "version": "1.0.0.2612110153",
       "title": "Calculator",
       "summary": "Work out sums, percentages and other calculations",
       "category": "Utility",
@@ -15,19 +15,19 @@
       "licence": {
         "model": "free"
       },
-      "size": 126231,
-      "icon": "assets/calculator-1.0.0.2611221122.png",
+      "size": 128836,
+      "icon": "assets/calculator-1.0.0.2612110153.png",
       "install": {
         "kind": "marathon",
         "app_id": "calculator",
-        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/calculator-1.0.0.2611221122.marathon",
-        "sha256": "db787b3fad933406afd04e2534960a940b61dda737fd73dc1b640134148970a6",
-        "min_image": "26112202"
+        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/calculator-1.0.0.2612110153.marathon",
+        "sha256": "9cfadd2b2824fc79bb3d9c274de81ae984783653b36ed34fa80c4cc3f337066d",
+        "min_image": "26121101"
       }
     },
     {
       "name": "calendar",
-      "version": "1.0.0.2611221122",
+      "version": "1.0.0.2612110153",
       "title": "Calendar",
       "summary": "Your events and appointments: see what's on and add new ones",
       "category": "Productivity",
@@ -36,19 +36,19 @@
       "licence": {
         "model": "free"
       },
-      "size": 185106,
-      "icon": "assets/calendar-1.0.0.2611221122.png",
+      "size": 192062,
+      "icon": "assets/calendar-1.0.0.2612110153.png",
       "install": {
         "kind": "marathon",
         "app_id": "calendar",
-        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/calendar-1.0.0.2611221122.marathon",
-        "sha256": "f0918975f5675a8932b49ec9b52eee7245cfd14f22debae2cabe1af173aa1e1b",
-        "min_image": "26112202"
+        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/calendar-1.0.0.2612110153.marathon",
+        "sha256": "322775f5c5b263e9af3683b1ec7c48b07fb33bf85a110c787f9ee0d6a002721b",
+        "min_image": "26121101"
       }
     },
     {
       "name": "email",
-      "version": "1.0.0.2611221122",
+      "version": "1.0.0.2612110153",
       "title": "Mail",
       "summary": "Read, search and write email",
       "category": "Productivity",
@@ -57,19 +57,19 @@
       "licence": {
         "model": "free"
       },
-      "size": 214021,
-      "icon": "assets/email-1.0.0.2611221122.png",
+      "size": 219211,
+      "icon": "assets/email-1.0.0.2612110153.png",
       "install": {
         "kind": "marathon",
         "app_id": "email",
-        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/email-1.0.0.2611221122.marathon",
-        "sha256": "7846d4c36dcc0125abe6bbb1f104ee676f7bbe7596bb6a8ca09c9757df60c8d8",
-        "min_image": "26112202"
+        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/email-1.0.0.2612110153.marathon",
+        "sha256": "0e8632c0888285c9ed74327eb2dfa05eedecbdce33ddd91025e1ea17bf50d22e",
+        "min_image": "26121101"
       }
     },
     {
       "name": "gallery",
-      "version": "1.0.0.2611221122",
+      "version": "1.0.0.2612110153",
       "title": "Gallery",
       "summary": "Your photos and videos",
       "category": "Entertainment",
@@ -78,19 +78,19 @@
       "licence": {
         "model": "free"
       },
-      "size": 131000,
-      "icon": "assets/gallery-1.0.0.2611221122.png",
+      "size": 129754,
+      "icon": "assets/gallery-1.0.0.2612110153.png",
       "install": {
         "kind": "marathon",
         "app_id": "gallery",
-        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/gallery-1.0.0.2611221122.marathon",
-        "sha256": "475d1bdaa2a0d06915c4c6b5096956dac3df5a7919c74185a4535d3622ac1f8d",
-        "min_image": "26112202"
+        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/gallery-1.0.0.2612110153.marathon",
+        "sha256": "f83012ad6e3241555b49d94742388a0718f6111d3b80b0ba773727a8f79dc804",
+        "min_image": "26121101"
       }
     },
     {
       "name": "maps",
-      "version": "1.0.0.2611221122",
+      "version": "1.0.0.2612110153",
       "title": "Maps",
       "summary": "Find places and get directions",
       "category": "Productivity",
@@ -99,19 +99,19 @@
       "licence": {
         "model": "free"
       },
-      "size": 463317,
-      "icon": "assets/maps-1.0.0.2611221122.png",
+      "size": 464861,
+      "icon": "assets/maps-1.0.0.2612110153.png",
       "install": {
         "kind": "marathon",
         "app_id": "maps",
-        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/maps-1.0.0.2611221122.marathon",
-        "sha256": "f3cb62e66c07550d0a775a293fda56bf7f49ad4309a53a52abd55adfbb61c6cb",
-        "min_image": "26112202"
+        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/maps-1.0.0.2612110153.marathon",
+        "sha256": "e43fa61a53fa51e11deebd6bc8bb290b5aa526e480a33ff637768a348026f4c1",
+        "min_image": "26121101"
       }
     },
     {
       "name": "music",
-      "version": "1.0.0.2611221122",
+      "version": "1.0.0.2612110153",
       "title": "Music",
       "summary": "Play and control the music on your phone",
       "category": "Entertainment",
@@ -120,19 +120,19 @@
       "licence": {
         "model": "free"
       },
-      "size": 230026,
-      "icon": "assets/music-1.0.0.2611221122.png",
+      "size": 233005,
+      "icon": "assets/music-1.0.0.2612110153.png",
       "install": {
         "kind": "marathon",
         "app_id": "music",
-        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/music-1.0.0.2611221122.marathon",
-        "sha256": "a572f2c9dfc59b6ca13c7982d1791441e12012e1f586494500d3ca6a8cb3b5cd",
-        "min_image": "26112202"
+        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/music-1.0.0.2612110153.marathon",
+        "sha256": "18a24a37acede95b161dc80ad23d228c30cae83981534e3b0f477421df0419f5",
+        "min_image": "26121101"
       }
     },
     {
       "name": "notes",
-      "version": "1.0.0.2611221122",
+      "version": "1.0.0.2612110153",
       "title": "Notes",
       "summary": "Write notes and find what you noted",
       "category": "Productivity",
@@ -141,19 +141,19 @@
       "licence": {
         "model": "free"
       },
-      "size": 87021,
-      "icon": "assets/notes-1.0.0.2611221122.png",
+      "size": 90477,
+      "icon": "assets/notes-1.0.0.2612110153.png",
       "install": {
         "kind": "marathon",
         "app_id": "notes",
-        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/notes-1.0.0.2611221122.marathon",
-        "sha256": "21cad04debdb704d39ef1dad77fbecadde57475bc775d491e94ff2896d0aba1c",
-        "min_image": "26112202"
+        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/notes-1.0.0.2612110153.marathon",
+        "sha256": "013a4cc8b18534909e3dcced59938e4684ee84fcbc605d3dc5c77064f803d82d",
+        "min_image": "26121101"
       }
     },
     {
       "name": "radio",
-      "version": "1.0.0.2611221122",
+      "version": "1.0.0.2612110153",
       "title": "Radio",
       "summary": "The world's radio on a globe, and FM from your headphones",
       "category": "Entertainment",
@@ -162,19 +162,19 @@
       "licence": {
         "model": "free"
       },
-      "size": 756558,
-      "icon": "assets/radio-1.0.0.2611221122.png",
+      "size": 763148,
+      "icon": "assets/radio-1.0.0.2612110153.png",
       "install": {
         "kind": "marathon",
         "app_id": "radio",
-        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/radio-1.0.0.2611221122.marathon",
-        "sha256": "96cd607c93e0c78ec6a731b274d368fc163c4c4c6369bd61b3a579dc9636db5c",
-        "min_image": "26112202"
+        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/radio-1.0.0.2612110153.marathon",
+        "sha256": "68cc85bab37bd3503891f890e8f26644481e3c8e8cc4e1060f008f5b554b46e4",
+        "min_image": "26121101"
       }
     },
     {
       "name": "terminal",
-      "version": "1.0.0.2611221122",
+      "version": "1.0.0.2612110153",
       "title": "Terminal",
       "summary": "A command-line shell",
       "category": "System",
@@ -183,17 +183,17 @@
       "licence": {
         "model": "free"
       },
-      "size": 136118,
-      "icon": "assets/terminal-1.0.0.2611221122.png",
+      "size": 135397,
+      "icon": "assets/terminal-1.0.0.2612110153.png",
       "install": {
         "kind": "marathon",
         "app_id": "terminal",
-        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/terminal-1.0.0.2611221122.marathon",
-        "sha256": "0c46c903657a6f51dd2d769af147d8873fbf985887411668cbb395c82781a9fa",
-        "min_image": "26112202"
+        "url": "https://github.com/patrickjquinn/marathon-updates/releases/download/apps/aarch64/terminal-1.0.0.2612110153.marathon",
+        "sha256": "782b504175eaf8545de1969605b4982e028e9b5d98297312c0b4c4100abfdf19",
+        "min_image": "26121101"
       }
     }
   ],
-  "revision": 1795373902,
-  "generated_at": "2026-11-22T18:58:22Z"
+  "revision": 1796984733,
+  "generated_at": "2026-12-11T10:25:33Z"
 }
