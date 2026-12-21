@@ -1,0 +1,44 @@
+# Copies a built image from a Marathon-Shell run to a test feed, so a slow
+# uplink needs only the signed manifest (marathon-ota github-sync skips a
+# payload already there). Phones ignore it until that manifest lists it.
+name: copy image
+on:
+  workflow_dispatch:
+    inputs:
+      artifact:
+        description: Artifact id on patrickjquinn/Marathon-Shell
+        required: true
+      tag:
+        description: Feed release, test/<image id>
+        required: true
+      asset:
+        description: Name of the asset, <image id>_<version>.ext4.zst
+        required: true
+      sha256:
+        description: The asset's SHA-256
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ARTIFACT: ${{ inputs.artifact }}
+      TAG: ${{ inputs.tag }}
+      ASSET: ${{ inputs.asset }}
+      SHA256: ${{ inputs.sha256 }}
+    steps:
+      - name: Check the inputs
+        run: |
+          [[ $ARTIFACT =~ ^[0-9]+$ && $SHA256 =~ ^[0-9a-f]{64}$ ]]
+          [[ $TAG =~ ^test/[a-z0-9_-]+$ && $ASSET =~ ^[a-z0-9_-]+\.ext4\.zst$ ]]
+      - name: Copy it
+        run: |
+          mkdir out
+          gh api "repos/patrickjquinn/Marathon-Shell/actions/artifacts/$ARTIFACT/zip" > image.zip
+          unzip -p image.zip '*.ext4.zst' > "out/$ASSET"
+          echo "$SHA256  out/$ASSET" | sha256sum -c
+          gh release upload "$TAG" "out/$ASSET" --repo "$GITHUB_REPOSITORY" --clobber
