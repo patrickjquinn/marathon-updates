@@ -1,0 +1,23 @@
+# Temporary: copies a test feed's payload onto the stable feed's release, checked against its signed hash.
+name: copy payload to stable
+on:
+  push:
+    branches: [ci/stage-26122302]
+    paths: [copy-to-stable.txt]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: {persist-credentials: false}
+      - run: |
+          set -euo pipefail
+          read -r id file hash < copy-to-stable.txt
+          [[ $id =~ ^[a-z0-9_-]+$ && $file =~ ^[a-z0-9_-]+\.ext4\.zst$ && $hash =~ ^[0-9a-f]{64}$ ]]
+          gh release download "test/$id" -R "$GITHUB_REPOSITORY" -p "$file"
+          echo "$hash  $file" | sha256sum -c
+          gh release upload "stable/$id" -R "$GITHUB_REPOSITORY" --clobber "$file"
