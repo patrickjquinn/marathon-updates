@@ -1,0 +1,37 @@
+# Temporary: compresses the MP01's 26122910 pair onto the staging draft.
+name: stage layers 26122910
+on:
+  push:
+    branches: [ci/stage-26122910]
+    paths: [.github/workflows/stage-layers.yml]
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  layers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: {repository: patrickjquinn/Marathon-Shell, ref: 9d5ecd5d2a63108b1d47b20eb42b4d2f7a2c65ad, path: shell, persist-credentials: false}
+      - run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+          gh api "repos/patrickjquinn/Marathon-Shell/actions/artifacts/18181613020/zip" > a.zip
+          unzip -q a.zip '*.erofs' SHA256SUMS -d l; rm a.zip
+          cd l; grep erofs SHA256SUMS | sha256sum -c
+          for f in */*.erofs; do
+            n=${f##*/}; echo "=== TRAILER ${n%_*}"
+            python3 - "$f" <<'P'
+          import importlib.machinery as m, importlib.util as u, sys
+          sys.dont_write_bytecode = True
+          l = m.SourceFileLoader("ota", "../shell/scripts/ota/marathon-ota")
+          o = u.module_from_spec(u.spec_from_loader("ota", l)); l.exec_module(o)
+          from pathlib import Path
+          t = o.layer_tool().read_trailer(Path(sys.argv[1]))
+          print("\n".join(f"{k}={v}" for k, v in t.items()))
+          P
+            zstd -q -T0 -9 "$f" -o "../$n.zst"; rm "$f"
+            echo "PAYLOAD $n.zst $(sha256sum < "../$n.zst" | cut -d' ' -f1) $(stat -c %s "../$n.zst")"
+            gh release upload stage-26122910 -R "$GITHUB_REPOSITORY" --clobber "../$n.zst"
+          done
