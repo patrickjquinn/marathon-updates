@@ -1,0 +1,25 @@
+# Temporary: copies 26122910's payloads from the staging draft onto the feeds feed.txt names, checked by hash.
+name: feed 26122910
+on:
+  push:
+    branches: [ci/stage-26122910]
+    paths: [feed.txt]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: {persist-credentials: false}
+      - run: |
+          set -euo pipefail
+          while read -r ch id file hash; do
+            [[ $ch =~ ^(test|stable)$ && $id =~ ^[a-z0-9_-]+$ && $file =~ ^[a-z0-9_-]+\.(ext4|erofs)\.zst$ && $hash =~ ^[0-9a-f]{64}$ ]]
+            [ -f "$file" ] || gh release download stage-26122910 -R "$GITHUB_REPOSITORY" -p "$file"
+            echo "$hash  $file" | sha256sum -c
+            gh release upload "$ch/$id" -R "$GITHUB_REPOSITORY" --clobber "$file"
+            echo "COPIED $ch/$id/$file"
+          done < feed.txt
