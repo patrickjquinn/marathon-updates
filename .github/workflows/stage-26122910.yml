@@ -1,0 +1,62 @@
+# Temporary: copies 26122910's files from the image runs onto draft releases.
+name: stage 26122910
+on:
+  push:
+    branches: [ci/stage-26122910]
+    paths: [.github/workflows/stage-26122910.yml]
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  A: repos/patrickjquinn/Marathon-Shell/actions/artifacts
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {dev: zinwa-q25, title: "Marathon OS for the Zinwa Q25", sums: "18181929105", ids: "18182421656 18182306938"}
+          - {dev: jolla-jp2601, title: "Marathon OS for the Jolla Phone", sums: "18183075657", ids: "18182556611 18183615044"}
+          - {dev: minimal-mp01, title: "Marathon OS for the Minimal Phone MP01", sums: "18180684686", ids: "18181193837 18183165661"}
+    env:
+      TAG: ${{ matrix.dev }}/26122910
+    steps:
+      - run: |
+          set -euo pipefail
+          mkdir out sums
+          for id in ${{ matrix.ids }}; do
+            gh api "$A/$id/zip" > a.zip
+            unzip -j -o a.zip -d out; rm a.zip
+          done
+          gh api "$A/${{ matrix.sums }}/zip" > a.zip
+          unzip -j -o a.zip '*.SHA256SUMS' -d sums; rm a.zip
+          cd out; ls -la
+          for f in *; do awk -v f="$f" '$2==f' ../sums/*.SHA256SUMS | grep . ; done > ../want
+          sha256sum -c ../want
+          cp ../sums/*.SHA256SUMS .
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --draft --target "main" --title "${{ matrix.title }} — 26122910" --notes "Staged; notes to follow."
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber *
+  payload:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+          gh release view stage-26122910 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create stage-26122910 -R "$GITHUB_REPOSITORY" --draft --target main --title "stage 26122910" --notes "Staging only."
+          while read -r id hash name; do
+            gh api "$A/$id/zip" > a.zip; mkdir p; unzip -j a.zip '*.ext4.zst' -d p; rm a.zip
+            mv p/*.ext4.zst "$name"; rmdir p
+            echo "$hash  $name" | sha256sum -c
+            echo "PAYLOAD $name $hash $(stat -c %s "$name")"
+            gh release upload stage-26122910 -R "$GITHUB_REPOSITORY" --clobber "$name"; rm "$name"
+          done <<'L'
+          18181983932 65456be9ee972f0b267da7ec6406dbf30a235820f1138f849be24d7dcbc3d836 zinwa-q25_marathon_edge_26122910.ext4.zst
+          18180729727 166cc9db0fb6bf5e2e30f6eb04eb49a5cdefefab6705fb2af98b263f9698e5e5 jolla-jp2601_marathon_edge_26122910.ext4.zst
+          L
+          gh api "$A/18181613020/zip" > a.zip; unzip -l a.zip; mkdir l; unzip -q a.zip -d l; rm a.zip
+          find l -type f -size -64k | sort | while read -r f; do echo "=== FILE $f"; head -c 4000 "$f"; done
+          find l -type f -size +64k -exec sha256sum {} + ; find l -type f -printf 'SIZE %s %p\n'
+
