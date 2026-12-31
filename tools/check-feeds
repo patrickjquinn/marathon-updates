@@ -110,6 +110,25 @@ def check(release, keyring, repo):
     return out
 
 
+def check_settled(release, keyring, repo):
+    """check(), again if a publish replaced the release's files meanwhile."""
+    for _ in range(4):
+        try:
+            found = check(release, keyring, repo)
+        except RuntimeError as e:
+            found = [str(e)]
+        if not found:
+            break
+        time.sleep(15)
+        now = json.loads(subprocess.run(["gh", "api", f"repos/{repo}/releases/{release['id']}"],
+                                        capture_output=True, text=True, check=True).stdout)
+        if {a["id"] for a in now["assets"]} == {a["id"] for a in release["assets"]}:
+            break
+        print(f"{release['tag_name']}: its files changed during the check, checking again")
+        release = now
+    return found
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "patrickjquinn/marathon-updates"))
@@ -126,7 +145,7 @@ def main():
             subprocess.run(["gpg", "--batch", "--dearmor"], stdin=armored, stdout=out, check=True)
         feeds = [r for r in releases if TAG.match(r["tag_name"]) and not r["draft"]]
         for release in sorted(feeds, key=lambda r: r["tag_name"]):
-            found = check(release, keyring, args.repo)
+            found = check_settled(release, keyring, args.repo)
             for p in found:
                 print(f"{release['tag_name']}: {p}", file=sys.stderr)
             if not found:
